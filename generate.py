@@ -10,7 +10,7 @@ import tempfile
 import matplotlib.dates as mdate
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.ticker import MultipleLocator
+from matplotlib.ticker import MaxNLocator
 
 
 def clone_repo(url, branch):
@@ -106,7 +106,7 @@ def generate_plot(pdf, dates, counts, labels, title, years=None):
     plt.ylabel("Lines of Code")
 
     ax = plt.gca()
-    ax.yaxis.set_major_locator(MultipleLocator(50e3))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=32, steps=[1, 2, 5, 10]))
     ax.ticklabel_format(axis="y", style="scientific", scilimits=(3, 3), useOffset=False)
 
     if years:
